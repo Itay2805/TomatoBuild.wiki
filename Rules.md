@@ -43,4 +43,4 @@ this is a key-value map allowing you to set variables only local to this rule
 this is a key-value map allowing you to set environment variables only local to this rule
 
 # `error_matcher`
-This allows you to set an (error matcher)[ErrorMatcher]
+This allows you to set an [error matcher](Error-Matcher)
