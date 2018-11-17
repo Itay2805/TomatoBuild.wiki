@@ -2,9 +2,9 @@ This is an advanced example on how to use this build system.
 
 # Tasks
 ## build
-This task will build everything, it will search for files ending with `.c` and then compile each of them to `.o` with the same name and sub directory (this time under build folder tho). Note that it will only compile if the file has changed.
+This task will build everything, it will search for files ending with `.c` and then compile each of them to `.o` with the same name and sub directory (this time under build folder tho). It will only recompile c files that have changed or have the [`c_header_changed`](Rebuild-Triggers) trigger activated
 
-Then it will link all the .o files into a program
+Then it will link all the .o files into a program.
 
 ## clean
 This task will simply delete the output folder
@@ -17,7 +17,7 @@ This will simply run the program (must build first)
 ```json
 {
     "tomatobuild": 1,
-    "project": "Advanced_Example",
+    "project": "TomatKernel",
     "input_folder": "./",
     "output_folder": "./build/",
 
@@ -33,6 +33,12 @@ This will simply run the program (must build first)
                     "input_regex": "(.+)\\.c",
                     "output_file": "$1.o",
                     "type": "per_file",
+                    "rebuild_triggers": [
+                        {
+                            "type": "c_header_changed",
+                            "gcc_flags": "$gcc_params"
+                        }
+                    ],
                     "command": "gcc $gcc_params -c $input_file -o $output_file",
                     "dir_recursive": true,
                     "error_matcher": "gcc_error_matcher"
